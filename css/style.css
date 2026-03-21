@@ -1,72 +1,95 @@
-/* css/style.css */
-
-/* Bootstrap CSS custom property overrides */
 :root {
     --font-heading: 'Source Serif 4', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
     --clr-header-bg: #1e3a6e;
     --clr-page-bg: #dde3ec;
-    --clr-panel-bg: #f7f8fa;
-    --clr-panel-border: #c8cdd8;
+    --clr-panel-bg: #ffffff;
+    --clr-panel-border: #d1d9e6;
     --clr-blue: #2456b4;
+    --header-h: 60px;
+    --statusbar-h: 32px;
 }
 
-html {
-    scroll-behavior: smooth;
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--clr-page-bg);
 }
 
-/* Application wrapper: full-height flex column layout */
+#app-header {
+    height: var(--header-h);
+    background: var(--clr-header-bg);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+}
+
+#app-header h1 {
+    font-size: 1.25rem;
+    margin: 0;
+    font-family: var(--font-heading);
+}
+
 #app-wrapper {
-    height: calc(100% - var(--header-h));
+    height: calc(100vh - var(--header-h));
     display: flex;
     flex-direction: column;
 }
 
-/* Panel card styling */
-.sn-panel { /* custom panel card */
+.sn-panel {
     background: var(--clr-panel-bg);
     border: 1px solid var(--clr-panel-border);
-    border-radius: var(--radius-lg);
-    padding: 1rem 1.1rem;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
+    border-radius: 8px;
+    padding: 1.25rem;
+    height: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-/* Profile picture circular display */
-#profile-pic,
 .profile-thumb {
-    width: 96px;
-    height: 96px;
+    width: 120px;
+    height: 120px;
     object-fit: cover;
+    border: 3px solid #eee;
 }
 
-/* Profile picture hover effect */
-#profile-pic:hover {
-    transform: scale(1.05);
-    transition: transform 0.2s ease;
+.profile-list-box, .friends-list-box {
+    border: 1px solid #eee;
+    border-radius: 4px;
+    height: 200px;
+    overflow-y: auto;
+    background: #fcfcfc;
 }
 
-/* Friends list item in centre panel */
-#friends-list .friend-entry {
-    padding: 0.4rem 0.75rem;
-    font-size: 0.9rem;
+.profile-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
 }
 
-/* Active profile highlight in left panel */
-#profile-list .profile-item.active {
-    background: var(--clr-list-active);
-    border-color: var(--clr-blue);
-    color: #ffffff;
+.profile-item:hover { background: #eef2f7; }
+.profile-item.active {
+    background: var(--clr-blue);
+    color: white;
 }
 
-/* Status bar at bottom */
+.sn-status-box {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    min-height: 40px;
+    border-left: 4px solid var(--clr-blue);
+}
+
 #status-bar {
-    background: var(--clr-status-bg);
     height: var(--statusbar-h);
-    font-size: 0.82rem;
-    font-style: italic;
+    background: #f1f3f5;
+    border-top: 1px solid #dee2e6;
+    padding: 0 1rem;
     display: flex;
     align-items: center;
-    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    color: #666;
 }
